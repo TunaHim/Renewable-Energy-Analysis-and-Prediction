@@ -1,6 +1,16 @@
 # Renewable-Energy-Analysis-and-Prediction
 Renewable Energy Data analysis and prediction for Germany
 
+## Poster
+
+The whole project on one page: what was done, the key results and their limitations.
+
+[![Project poster](posters/poster_preview.png)](posters/poster.pdf)
+
+[Open the poster (PDF)](posters/poster.pdf) · [Poster and notebook on the website](https://tunahim.github.io/Renewable-Energy-Analysis-and-Prediction/)
+
+## About the project
+
 Renewable Energy (RE) analysis and prediction for Germany is done in this notebook. This dataset is taken from Kaggle ( source: https://www.kaggle.com/datasets/belayethossainds/renewable-energy-world-wide-19652022  ). The dataset is for all countries from 1965-2022. Some files were used for the analysis and are in the Data folder: 
 
 03 modern-renewable-prod.csv : RE production sources e.g. from Solar, hydro, wind, etc.

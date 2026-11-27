@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster · Renewable energy in Germany: analysis and prediction</title>
+<link rel="stylesheet" href="poster.css">
+<style>:root { --a1: #13917f; --a1dark: #0c6b5e; --a1light: #8fd9cb; --a2: #f2b134; --tint: #e6f5f2; } .y { --c: #d08a0b; }</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kind">Energy data analysis · machine learning</p>
+    <h1>Renewable Electricity in Germany, 1985–2021
+      <span>How Germany overtook Europe and the world, and what simple models predict for 2021</span></h1>
+    <p class="byline"><b>Himansu Kesari Pradhan</b> · portfolio project, 2023 · github.com/TunaHim/Renewable-Energy-Analysis-and-Prediction</p>
+  </div>
+  <div class="qr"><img src="figures/qr.svg" alt="QR code to the GitHub repository"><small>Code and executed<br>notebook on GitHub</small></div>
+</header>
+
+<div class="message">Germany's renewable share of electricity rose from <b>3.5% in 1990 to 44% in 2020</b>, passing the European and world averages
+around 2012. Wind now supplies <b>over half</b> of Germany's renewable electricity, while hydro still dominates in Europe and worldwide.</div>
+
+<main>
+<div class="col">
+  <section>
+    <h2>Questions</h2>
+    <p class="question">How fast has renewable electricity grown in Germany compared with Europe and the world, which sources drive it,
+      and can installed capacity and investment predict next year's renewable generation?</p>
+  </section>
+  <section>
+    <h2>Data</h2>
+    <table class="t">
+      <tr><th>Generation</th><td>wind, hydro, solar and other renewables (TWh), 1965–2022, every country (Our World in Data, via Kaggle)</td></tr>
+      <tr><th>Share</th><td>renewables as % of electricity</td></tr>
+      <tr><th>Capacity</th><td>installed wind, solar PV and geothermal capacity</td></tr>
+      <tr><th>Investment</th><td>German investment in renewables (bn €, Statista), added by hand</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2><small>Result 1 · share</small>Germany overtakes Europe and the world</h2>
+    <img class="fig" src="figures/share_germany_europe_world.png" alt="Renewable share of electricity, Germany, Europe and World, 1985-2022" style="width:86%;margin:1.5mm auto">
+    <p class="cap">Renewable share of electricity. Germany climbs steeply from the late 1990s; Europe and the world rise later.</p>
+    <div class="callouts">
+      <div class="co"><b>44%</b><strong>Germany 2020</strong><span>up from 3.5% in 1990</span></div>
+      <div class="co"><b>36%</b><strong>Europe 2020</strong><span>15.6% in 1990</span></div>
+      <div class="co"><b>28%</b><strong>World 2020</strong><span>19.1% in 1990</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2><small>Result 2 · sources</small>Wind drives Germany's growth</h2>
+    <img class="fig" src="figures/germany_sources.png" alt="Germany renewable generation by source, 1986-2020, stacked bars">
+    <p class="cap">Germany's renewable generation by source (TWh), 1986–2020.</p>
+    <img class="fig" src="figures/pies_2020.png" alt="Share of renewable generation by source in 2020, Europe and Germany" style="width:76%;margin:1.5mm auto">
+    <p class="cap">Mix of renewable generation in 2020: Europe (left) and Germany (right).</p>
+    <div class="find">In 2020 wind gives <b>52.5%</b> of Germany's renewable electricity and hydro only 7.4%; in Europe hydro is still
+      <b>47%</b>, and worldwide 58%.</div>
+  </section>
+  <section>
+    <h2><small>Features</small>Capacity built up since 2000</h2>
+    <img class="fig" src="figures/installed_capacity.png" alt="Installed wind, solar and geothermal capacity in Germany" style="width:70%;margin:1.5mm auto">
+    <p class="cap">Installed capacity in Germany in GW (summed into the model feature <i>TotalCapacity</i>; hydro capacity was not available).</p>
+  </section>
+</div>
+
+<div class="col">
+  <section class="y">
+    <h2><small>Result 3 · prediction</small>Forecasting 2021 generation</h2>
+    <p class="small">20 yearly samples (2001–2020). Features: year, investment and total installed capacity. Models: linear regression,
+      then binning + polynomial features + scaling with linear, Ridge, Lasso and random-forest regressors (80/20 split).</p>
+    <img class="fig" src="figures/prediction_2021.svg" alt="Germany renewable generation and 2021 predictions from five models">
+    <p class="cap">Total renewable generation in Germany and the five models' 2021 predictions. Redrawn for this poster: the notebook's figure compares the predictions with 250 TWh, which is the dataset's 2022 value.</p>
+    <table class="t">
+      <tr><th>Model</th><th>Validation R²</th><th>2021 prediction</th></tr>
+      <tr><td>Linear regression</td><td>0.97</td><td>258 TWh</td></tr>
+      <tr><td>Ridge + feature engineering</td><td>0.89</td><td>277 TWh</td></tr>
+      <tr><td>Linear / Lasso + features</td><td>–</td><td>274 / 278 TWh</td></tr>
+      <tr><td>Random forest + features</td><td>–</td><td>237 TWh</td></tr>
+      <tr><td><b>Reported 2021 (dataset)</b></td><td></td><td><b>231 TWh</b></td></tr>
+    </table>
+    <div class="find">All models predicted growth, but 2021 generation <b>fell</b> because 2021 was a weak wind year (wind 132 → 115 TWh).
+      The random forest, which cannot extrapolate beyond its training range, came closest.</div>
+  </section>
+  <section class="take">
+    <h2>Take-home</h2>
+    <ol>
+      <li>Germany's transition is <b>wind-led</b> and fast, ahead of Europe and the world since about 2012.</li>
+      <li>Capacity and investment explain the <b>long-term trend</b>, but year-to-year generation depends on the <b>weather</b>.</li>
+    </ol>
+  </section>
+  <section style="--c:#7a8396">
+    <h2 style="font-size:16pt">Limitations</h2>
+    <p class="small">Only 20 yearly samples and 4 validation years, so the scores are fragile. No weather variable (wind or sunshine) among
+      the features. Hydro capacity missing from <i>TotalCapacity</i>.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Data: Our World in Data renewable energy dataset (Kaggle: belayethossainds, 1965–2022) · investment: Statista · Tools: pandas, seaborn, scikit-learn</span>
+  <span>Figures from the executed notebook RenewableEnergy.ipynb</span>
+</footer>
+</body>
+</html>
